@@ -1,0 +1,36 @@
+name: Test and deploy
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+          terraform_wrapper: false
+      - name: Install kind
+        run: |
+          go install sigs.k8s.io/kind@v0.27.0
+          kubectl version --client
+      - name: Test, provision two nodes, migrate, deploy and smoke test
+        run: python3 scripts/pipeline.py
+      - name: Inspect cluster
+        if: always()
+        run: |
+          kubectl --kubeconfig infra/.kubeconfig get nodes
+          kubectl --kubeconfig infra/.kubeconfig -n finance get pods,svc,pvc
+          kubectl --kubeconfig infra/.kubeconfig -n finance get events --sort-by=.lastTimestamp | tail -25

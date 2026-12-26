@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance Analyzer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <strong class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#3556ec"/><path d="M10 24v-6m8 6V13m8 11V8" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>Finance Analyzer</strong>
+  <nav hidden><button data-tab="0">Обзор</button><button data-tab="1">Операции</button><button data-tab="2">Бюджеты</button><button data-tab="3">Отчёты</button></nav>
+  <div id="account" hidden><span id="avatar"></span><span id="email"></span><button id="exit" title="Выйти" aria-label="Выйти" data-icon="exit"></button></div>
+</div></header>
+<main class="wrap">
+  <section id="login">
+    <article class="hero"><span class="waves"></span><h1>Финансы<br>по месяцам</h1><p>Записывайте доходы и расходы, следите за лимитами и сравнивайте итоги месяца.</p></article>
+    <form id="auth">
+      <h2>Вход в аккаунт</h2>
+      <label>Электронная почта<input type="email" name="email" autocomplete="email" required></label>
+      <label>Пароль<input type="password" name="password" autocomplete="current-password" maxlength="72" required></label>
+      <p class="error" role="alert"></p>
+      <button class="primary">Войти</button>
+      <button type="button" class="link" id="toggle">Создать аккаунт</button>
+      <button type="button" id="demo">Открыть демо с примерами</button>
+    </form>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="heading"><h1 id="title"></h1>
+      <div class="month"><button title="Предыдущий месяц" id="prev" data-icon="left"></button><b id="period"></b><button title="Следующий месяц" id="next" data-icon="right"></button></div>
+      <button id="add" class="primary"><i data-icon="plus"></i>Добавить операцию</button>
+    </div>
+    <p id="status" role="alert"></p>
+    <div id="content"></div>
+  </section>
+  <footer><span>Finance Analyzer</span><span id="version"></span></footer>
+</main>
+<dialog>
+  <form id="entry">
+    <div class="between"><h2></h2><button type="button" id="close" aria-label="Закрыть" data-icon="close"></button></div>
+    <label>Тип<select name="type"><option value="expense">Расход</option><option value="income">Доход</option></select></label>
+    <label>Категория<input name="category" maxlength="64" required list="categories" placeholder="Например, Продукты"></label>
+    <datalist id="categories"></datalist>
+    <label>Сумма, ₽<input name="amount" type="number" step=".01" min=".01" max="9999999999" required placeholder="0,00"></label>
+    <label>Дата<input name="date" type="date" required></label>
+    <label>Описание<input name="note" maxlength="150" placeholder="Необязательно"></label>
+    <p class="error" role="alert"></p>
+    <button class="primary">Сохранить</button>
+  </form>
+</dialog>
+</body></html>

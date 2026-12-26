@@ -1,0 +1,99 @@
+*{box-sizing:border-box}
+:root{font:15px "Segoe UI",Arial,sans-serif;color:#18203a;background:#f4f6fb;--blue:#354fe1;--line:#e7eaf3;--muted:#69748c}
+body,h1,h2,p{margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(1160px,93%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.brand,nav,#account,.heading,.between,.month,button,.row,.totals,.totals>div,.chart,.legend>div,footer{display:flex;align-items:center}
+.bar{height:76px;justify-content:space-between;gap:24px}
+.brand{font-size:20px;letter-spacing:-.7px;gap:10px;white-space:nowrap}
+.brand svg{width:36px}
+button,input,select{font:inherit;color:inherit}
+button{border:0;cursor:pointer;background:transparent;gap:8px;justify-content:center;padding:11px 15px;border-radius:11px;font-weight:600;transition:background .18s}
+button:hover{background:#edf1ff;color:var(--blue)}
+button:disabled{opacity:.48;cursor:default}
+.primary{color:white;background:var(--blue);padding:13px 20px;box-shadow:0 3px 6px #3445cd19}
+.primary:hover{background:#253acd;color:white}
+nav{height:100%;gap:24px;color:var(--muted)}
+nav button{padding:0 4px;height:100%;border-radius:0;border-bottom:3px solid transparent;padding-top:3px}
+nav button.active{border-color:var(--blue);color:var(--blue)}
+#account{gap:10px;font-size:14px;font-weight:600}
+#avatar,.tile,.totals i{display:grid;place-items:center;color:var(--blue);height:36px;width:36px;border-radius:50%;background:#e8edff}
+#email{max-width:145px;overflow:hidden;text-overflow:ellipsis}
+#exit,#close{color:var(--muted);padding:7px}
+.heading{margin:34px 0 25px;gap:16px}
+h1{font-size:34px;letter-spacing:-1.3px;margin-right:auto}
+h2{font-size:21px;letter-spacing:-.5px}
+.month{background:white;border:1px solid var(--line);border-radius:12px}
+.month button{padding:11px}
+.month b{text-align:center;width:130px;text-transform:capitalize;font-weight:600}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:22px}
+article,#auth,dialog{background:white;border-radius:22px;border:1px solid var(--line);padding:26px 28px;min-width:0;box-shadow:0 4px 14px #25346804}
+.hero{background:radial-gradient(ellipse at 98% 20%,#798fff 0%,transparent 59%),linear-gradient(120deg,#162286,#314be4 59%,#5969f4);color:white;position:relative;overflow:hidden;border:0;padding:32px;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:278px;font-size:17px}
+.waves,.waves svg{position:absolute;inset:0;height:100%;width:100%;z-index:-1}
+.hero strong{font-size:clamp(34px,4vw,52px);letter-spacing:-1.7px;margin:6px 0 38px;overflow-wrap:anywhere}
+.totals{gap:12%;font-size:14px;color:#e0e6ff}
+.totals>div{gap:12px}
+.totals b{display:block;color:white;font-size:22px;margin-top:3px}
+.totals i{background:#dcfff1;color:#098d67}
+.totals>div+div i{background:#ffeaeb;color:#ee5460}
+.chart{justify-content:space-around;gap:6%;margin:24px 0 2px}
+.ring{display:grid;place-items:center;width:37%;max-width:179px;aspect-ratio:1;border-radius:50%;flex:none}
+.ring div{border-radius:50%;width:77%;height:77%;background:white;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:19px}
+small,p,footer{color:var(--muted);font-size:14px}
+.legend{flex:1;max-height:180px;overflow:auto;padding-right:3px}
+.legend>div{gap:10px;min-height:34px;font-size:14px;overflow-wrap:anywhere}
+.legend i{width:10px;height:10px;border-radius:50%;flex:none}
+.legend b,.amount{margin-left:auto;white-space:nowrap}
+.between,footer{justify-content:space-between;gap:10px}
+.link{color:var(--blue);font-size:14px;padding:7px}
+article>.between{margin-bottom:14px}
+.row{padding:13px 0;gap:15px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.row:last-child{border:0;padding-bottom:0}
+.row small{display:block;margin-top:3px;font-size:13px}
+.tile{border-radius:13px;width:42px;height:42px;flex:none}
+.row:nth-child(3n+2) .tile{color:#ac6412;background:#fff2df}
+.row:nth-child(3n) .tile{color:#794fc2;background:#f0eafa}
+.positive,.tile.positive{color:#078361}
+.budget{display:block;width:100%;padding:16px 0;text-align:left;font-weight:400;overflow-wrap:anywhere}
+.track,.track span{display:block;height:8px;border-radius:9px}
+.track{background:#ebeff7;margin-top:13px}
+footer{padding:23px 0;font-size:12px}
+p{line-height:1.6;margin:18px 0}
+#login{display:grid;grid-template-columns:1.1fr 1fr;margin:9vh auto 0;max-width:930px;gap:20px}
+#login h1{font-size:48px;line-height:1.1}
+#login p:not(.error){color:white;font-size:17px;max-width:330px}
+#auth{padding:35px}
+form{display:grid;gap:16px}
+label{display:grid;gap:7px;font-size:14px;font-weight:600}
+input,select{width:100%;border:1px solid #d5dbea;border-radius:10px;padding:12px 14px;background:white;font-size:16px;font-weight:400}
+dialog{color:inherit;width:min(440px,94%);max-height:95vh}
+dialog::backdrop{background:#10183366;backdrop-filter:blur(4px)}
+.error,#status{color:#bb374a}
+p:empty{display:none}
+@media(max-width:980px){
+  .grid{grid-template-columns:1fr}
+  .bar{gap:10px}nav{gap:10px}#email{display:none}
+  .legend{max-width:400px}.chart{justify-content:center}
+}
+@media(max-width:760px){
+  .bar{height:auto;flex-wrap:wrap;padding-top:12px}
+  .bar:not(:has(nav:not([hidden]))){padding-bottom:12px}
+  nav{order:3;width:100%;height:44px;justify-content:space-between;gap:0;font-size:13px}
+  #login{margin-top:20px;grid-template-columns:1fr}
+  #login h1{font-size:32px}#login p{margin-bottom:0!important}
+  #login .hero{min-height:0}
+  .heading{flex-wrap:wrap;margin:20px 0;gap:12px}
+  .heading .primary{width:100%}
+  h1{font-size:25px}h2{font-size:18px}
+  .month b{width:105px;font-size:13px}.month button{padding:7px}
+  .grid{gap:15px}
+  article,.hero,#auth{padding:19px}
+  .hero{min-height:214px}.totals{gap:6%}.totals b{font-size:17px}
+  .totals>div{gap:7px}.totals i{width:28px;height:28px}
+  .chart{gap:4%}.legend>div{font-size:12px;gap:5px}
+  .ring div,.ring small{font-size:12px}
+  .row,.budget,.link,.budget small{font-size:13px}.row{gap:9px}
+  .tile{height:34px;width:34px}
+}
+@media(max-width:400px){.chart{flex-direction:column;gap:15px}.legend{width:100%}.ring{width:54%}.totals i{display:none}}

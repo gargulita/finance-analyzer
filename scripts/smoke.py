@@ -33,8 +33,9 @@ api("users", auth, 201)
 token = api("auth/login", auth)["access_token"]
 now = datetime.now(timezone.utc).isoformat()
 tx = dict(type="expense", category="Coffee", currency="RUB", amount_cents=25000, occurred_at=now, note="Smoke")
-api("budgets", dict(category="Coffee", currency="RUB", month=now, limit_cents=40000))
+api("budgets", dict(category="Coffee", currency="RUB", month=now, limit_cents=40000), 201)
 api("transactions", tx, 201)
 assert api("transactions", tx, 409)["code"] == "BUDGET_EXCEEDED"
 assert api("transactions")["total"] == 1
 print("PASS: web, authentication, budget limit, persistence")
+

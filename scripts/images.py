@@ -4,7 +4,7 @@ import subprocess as sp
 
 def load(image, node="finance-worker"):
     print("Loading", image, "on", node, flush=True)
-    with sp.Popen(["docker", "save", image], stdout=sp.PIPE) as source:
+    with sp.Popen(["docker", "save", "--platform", "linux/amd64", image], stdout=sp.PIPE) as source:
         sp.run(["docker", "exec", "-i", node, "ctr", "-n", "k8s.io", "images", "import",
                 "--platform", "linux/amd64", "-"], stdin=source.stdout, check=True)
         if source.wait():
@@ -17,3 +17,4 @@ if __name__ == "__main__":
         sp.run(["docker", "pull", image], check=True)
         load(image)
     load("prom/node-exporter:v1.9.1", "finance-control-plane")
+
