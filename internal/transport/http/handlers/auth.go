@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/gargulitaaa/finance-analyzer/internal/service"
-	"github.com/gargulitaaa/finance-analyzer/internal/transport/http/middleware"
+	"github.com/gargulita/finance-analyzer/internal/service"
+	"github.com/gargulita/finance-analyzer/internal/transport/http/middleware"
 )
 
 type AuthHandler struct {

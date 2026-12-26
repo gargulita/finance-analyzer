@@ -1,59 +1,47 @@
+name: finance-lab
+x-go: &go
+  image: finance-backend:local
+  build: .
+  environment: &env
+    DB_DSN: postgres://finance:${POSTGRES_PASSWORD:-lab-only}@db:5432/finance?sslmode=disable
+    JWT_SECRET: ${JWT_SECRET:-local-only-change-before-sharing}
+    ADMIN_SEED_PASSWORD: ${ADMIN_SEED_PASSWORD:-}
+    APP_VERSION: local
 services:
   db:
-    image: postgres:14
+    image: postgres:16-alpine
     environment:
-      POSTGRES_DB: finance
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-    ports:
-      - "5432:5432"
+      POSTGRES_USER: finance
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab-only}
+    volumes: [data:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d finance"]
-      interval: 2s
+      test: ["CMD", "pg_isready", "-U", "finance"]
+      interval: 3s
       timeout: 2s
       retries: 30
-
   migrate:
-    build: .
-    command: ["/app/migrate", "up"]
-    environment:
-      DATABASE_URL: postgres://postgres:postgres@db:5432/finance?sslmode=disable
-      DB_DSN: postgres://postgres:postgres@db:5432/finance?sslmode=disable
+    <<: *go
+    command: ["/app/migrate", "-direction", "up"]
     depends_on:
-      db:
-        condition: service_healthy
-    restart: "no"
-
+      db: {condition: service_healthy}
   api:
-    build: .
-    command: ["/app/api"]
-    environment:
-      DATABASE_URL: postgres://postgres:postgres@db:5432/finance?sslmode=disable
-      DB_DSN: postgres://postgres:postgres@db:5432/finance?sslmode=disable
-      LOG_FILE: /app/logs/api.json
-      LOG_LEVEL: info
-    ports:
-      - "8080:8080"
-    volumes:
-      - ./logs:/app/logs
+    <<: *go
     depends_on:
-      migrate:
-        condition: service_completed_successfully
-      db:
-        condition: service_healthy
-
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 3s
+      timeout: 2s
+      retries: 25
   worker:
-    build: .
+    <<: *go
     command: ["/app/worker"]
-    environment:
-      DATABASE_URL: postgres://postgres:postgres@db:5432/finance?sslmode=disable
-      DB_DSN: postgres://postgres:postgres@db:5432/finance?sslmode=disable
-      LOG_FILE: /app/logs/worker.json
-      LOG_LEVEL: info
-    volumes:
-      - ./logs:/app/logs
     depends_on:
-      migrate:
-        condition: service_completed_successfully
-      db:
-        condition: service_healthy
+      migrate: {condition: service_completed_successfully}
+  web:
+    build: ./web
+    ports: ["127.0.0.1:${WEB_PORT:-18080}:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  data: {}

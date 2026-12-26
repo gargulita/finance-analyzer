@@ -9,10 +9,10 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
-	"github.com/gargulitaaa/finance-analyzer/internal/repository"
-	"github.com/gargulitaaa/finance-analyzer/internal/service"
-	handlers "github.com/gargulitaaa/finance-analyzer/internal/transport/http/handlers"
-	httpmw "github.com/gargulitaaa/finance-analyzer/internal/transport/http/middleware"
+	"github.com/gargulita/finance-analyzer/internal/repository"
+	"github.com/gargulita/finance-analyzer/internal/service"
+	handlers "github.com/gargulita/finance-analyzer/internal/transport/http/handlers"
+	httpmw "github.com/gargulita/finance-analyzer/internal/transport/http/middleware"
 	"go.uber.org/zap"
 )
 

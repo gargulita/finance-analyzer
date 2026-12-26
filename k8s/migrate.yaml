@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: migrate-VERSION_TAG}
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: finance-backend:VERSION_TAG
+          command: [/app/migrate, -direction, up]
+          envFrom: [{secretRef: {name: finance-env}}]

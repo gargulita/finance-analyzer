@@ -1,4 +1,4 @@
-module github.com/gargulitaaa/finance-analyzer
+module github.com/gargulita/finance-analyzer
 
 go 1.23
 

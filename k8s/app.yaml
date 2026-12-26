@@ -1,0 +1,86 @@
+apiVersion: v1
+kind: Service
+metadata: {name: api}
+spec:
+  selector: {app: api}
+  ports: [{port: 8080, targetPort: 8080}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: web}
+spec:
+  selector: {app: web}
+  type: NodePort
+  ports: [{port: 8080, targetPort: 8080, nodePort: 30080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: api}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: api}
+  template:
+    metadata:
+      labels: {app: api}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: finance-backend:VERSION_TAG
+          imagePullPolicy: IfNotPresent
+          envFrom: [{secretRef: {name: finance-env}}]
+          env:
+            - {name: APP_VERSION, value: "VERSION_TAG"}
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: {path: /health, port: 8080}
+            initialDelaySeconds: 12
+            periodSeconds: 10
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: worker}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: worker}
+  template:
+    metadata:
+      labels: {app: worker}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: worker
+          image: finance-backend:VERSION_TAG
+          imagePullPolicy: IfNotPresent
+          envFrom: [{secretRef: {name: finance-env}}]
+          env:
+            - {name: APP_VERSION, value: "VERSION_TAG"}
+          command: [/app/worker]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: web}
+  template:
+    metadata:
+      labels: {app: web}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: web
+          image: finance-web:VERSION_TAG
+          imagePullPolicy: IfNotPresent
+          readinessProbe:
+            httpGet: {path: /, port: 8080}
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: {path: /, port: 8080}
+            initialDelaySeconds: 12
+            periodSeconds: 10

@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+rule_files: [/config/alerts.yml]
+scrape_configs:
+  - job_name: cluster
+    static_configs:
+      - targets: ["state:8080"]
+  - job_name: machines
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces: {names: [finance]}
+    relabel_configs:
+      - {source_labels: [__meta_kubernetes_pod_label_app], regex: node-exporter, action: keep}
+      - {source_labels: [__meta_kubernetes_pod_node_name], target_label: node}

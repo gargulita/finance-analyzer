@@ -7,11 +7,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/gargulitaaa/finance-analyzer/internal/config"
-	"github.com/gargulitaaa/finance-analyzer/internal/logger"
-	"github.com/gargulitaaa/finance-analyzer/internal/notification"
-	"github.com/gargulitaaa/finance-analyzer/internal/repository"
-	"github.com/gargulitaaa/finance-analyzer/internal/service"
+	"github.com/gargulita/finance-analyzer/internal/config"
+	"github.com/gargulita/finance-analyzer/internal/logger"
+	"github.com/gargulita/finance-analyzer/internal/notification"
+	"github.com/gargulita/finance-analyzer/internal/repository"
+	"github.com/gargulita/finance-analyzer/internal/service"
 	"go.uber.org/zap"
 )
 

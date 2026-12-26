@@ -8,13 +8,13 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/gargulitaaa/finance-analyzer/internal/config"
-	"github.com/gargulitaaa/finance-analyzer/internal/domain"
-	"github.com/gargulitaaa/finance-analyzer/internal/logger"
-	"github.com/gargulitaaa/finance-analyzer/internal/notification"
-	"github.com/gargulitaaa/finance-analyzer/internal/repository"
-	"github.com/gargulitaaa/finance-analyzer/internal/service"
-	httptransport "github.com/gargulitaaa/finance-analyzer/internal/transport/http"
+	"github.com/gargulita/finance-analyzer/internal/config"
+	"github.com/gargulita/finance-analyzer/internal/domain"
+	"github.com/gargulita/finance-analyzer/internal/logger"
+	"github.com/gargulita/finance-analyzer/internal/notification"
+	"github.com/gargulita/finance-analyzer/internal/repository"
+	"github.com/gargulita/finance-analyzer/internal/service"
+	httptransport "github.com/gargulita/finance-analyzer/internal/transport/http"
 	"go.uber.org/zap"
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
@@ -85,6 +85,9 @@ func main() {
 }
 
 func ensureAdminSeed(users repository.UserRepository, email, password string, bcryptCost int) error {
+	if password == "" {
+		return nil
+	}
 	ctx := context.Background()
 	_, err := users.GetByEmail(ctx, email)
 	if err == nil {

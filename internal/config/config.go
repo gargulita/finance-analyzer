@@ -22,11 +22,11 @@ type Config struct {
 	}
 
 	Auth struct {
-		JWTSecret    string        `env:"JWT_SECRET" envDefault:"dev-secret-change-me"`
-		TokenTTL     time.Duration `env:"JWT_TTL" envDefault:"24h"`
-		BCryptCost   int           `env:"BCRYPT_COST" envDefault:"12"`
-		AdminSeedEmail string      `env:"ADMIN_SEED_EMAIL" envDefault:"admin@example.com"`
-		AdminSeedPassword string   `env:"ADMIN_SEED_PASSWORD" envDefault:"admin12345"`
+		JWTSecret         string        `env:"JWT_SECRET" envDefault:"dev-secret-change-me"`
+		TokenTTL          time.Duration `env:"JWT_TTL" envDefault:"24h"`
+		BCryptCost        int           `env:"BCRYPT_COST" envDefault:"12"`
+		AdminSeedEmail    string        `env:"ADMIN_SEED_EMAIL" envDefault:"admin@example.com"`
+		AdminSeedPassword string        `env:"ADMIN_SEED_PASSWORD" envDefault:""`
 	}
 
 	Worker struct {

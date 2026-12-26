@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/gargulitaaa/finance-analyzer/internal/domain"
+	"github.com/gargulita/finance-analyzer/internal/domain"
 	"gorm.io/gorm"
 )
 

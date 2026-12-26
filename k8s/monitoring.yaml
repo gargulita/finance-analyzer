@@ -1,0 +1,142 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: observer}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: finance-observer}
+rules:
+  - apiGroups: [""]
+    resources: [nodes, pods]
+    verbs: [list, watch, get]
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [list, watch, get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: finance-observer}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: finance-observer}
+subjects:
+  - {kind: ServiceAccount, name: observer, namespace: finance}
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: {name: node-exporter}
+spec:
+  selector:
+    matchLabels: {app: node-exporter}
+  template:
+    metadata:
+      labels: {app: node-exporter}
+    spec:
+      automountServiceAccountToken: false
+      tolerations: [{operator: Exists}]
+      containers:
+        - name: node-exporter
+          image: prom/node-exporter:v1.9.1
+          args:
+            - --path.rootfs=/host
+            - --collector.filesystem.fs-types-exclude=^(tmpfs|devtmpfs|proc|sysfs|squashfs)$
+            - --collector.filesystem.mount-points-exclude=^/(dev|proc|run|sys|var/lib)($|/)
+          ports: [{containerPort: 9100}]
+          volumeMounts:
+            - {name: root, mountPath: /host, readOnly: true}
+      volumes:
+        - name: root
+          hostPath: {path: /}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: state}
+spec:
+  selector: {app: state}
+  ports: [{port: 8080, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: state}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: state}
+  template:
+    metadata:
+      labels: {app: state}
+    spec:
+      serviceAccountName: observer
+      containers:
+        - name: state
+          image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.15.0
+          imagePullPolicy: IfNotPresent
+          args: ["--resources=nodes,pods,deployments"]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: prometheus}
+spec:
+  selector: {app: prometheus}
+  type: NodePort
+  ports: [{port: 9090, targetPort: 9090, nodePort: 30909}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: prometheus}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: prometheus}
+  template:
+    metadata:
+      labels: {app: prometheus}
+    spec:
+      serviceAccountName: observer
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v3.3.1
+          imagePullPolicy: IfNotPresent
+          args: ["--config.file=/config/prometheus.yml", "--storage.tsdb.retention.time=12h"]
+          volumeMounts:
+            - {name: config, mountPath: /config}
+      volumes:
+        - name: config
+          configMap: {name: prometheus-config}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: grafana}
+spec:
+  selector: {app: grafana}
+  type: NodePort
+  ports: [{port: 3000, targetPort: 3000, nodePort: 30300}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: grafana}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: grafana}
+  template:
+    metadata:
+      labels: {app: grafana}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: grafana
+          image: grafana/grafana:11.6.1
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: GF_AUTH_ANONYMOUS_ENABLED, value: "true"}
+            - {name: GF_AUTH_ANONYMOUS_ORG_ROLE, value: Viewer}
+            - {name: GF_ANALYTICS_REPORTING_ENABLED, value: "false"}
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: grafana-admin, key: password}
+          volumeMounts:
+            - {name: config, mountPath: /etc/grafana/provisioning/datasources/source.yaml, subPath: source.yaml}
+            - {name: config, mountPath: /etc/grafana/provisioning/dashboards/provider.yaml, subPath: provider.yaml}
+            - {name: config, mountPath: /var/lib/grafana/dashboards/finance.json, subPath: finance.json}
+      volumes:
+        - name: config
+          configMap: {name: grafana-config}

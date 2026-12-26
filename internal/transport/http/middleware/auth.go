@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/gargulitaaa/finance-analyzer/internal/errors"
-	"github.com/gargulitaaa/finance-analyzer/internal/repository"
-	"github.com/gargulitaaa/finance-analyzer/internal/service"
+	"github.com/gargulita/finance-analyzer/internal/errors"
+	"github.com/gargulita/finance-analyzer/internal/repository"
+	"github.com/gargulita/finance-analyzer/internal/service"
 	"gorm.io/gorm"
 )
 

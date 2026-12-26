@@ -1,0 +1,20 @@
+groups:
+  - name: finance
+    rules:
+      - alert: FinanceApiUnavailable
+        expr: (kube_deployment_status_replicas_available{namespace="finance",deployment="api"} < 1) or absent(kube_deployment_status_replicas_available{namespace="finance",deployment="api"})
+        for: 30s
+        labels: {severity: critical}
+        annotations: {summary: "Нет доступных реплик API"}
+      - alert: NodeUnavailable
+        expr: sum(kube_node_status_condition{condition="Ready",status="true"}) < 2 or absent(kube_node_status_condition)
+        for: 1m
+        labels: {severity: critical}
+      - alert: DiskAlmostFull
+        expr: 100 * (1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) > 85
+        for: 5m
+        labels: {severity: warning}
+      - alert: ExporterDown
+        expr: up == 0 or count(up{job="machines"}) < 2 or absent(up{job="machines"})
+        for: 1m
+        labels: {severity: warning}

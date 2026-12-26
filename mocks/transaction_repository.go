@@ -3,10 +3,10 @@ package mocks
 import (
 	context "context"
 
-	domain "github.com/gargulitaaa/finance-analyzer/internal/domain"
+	domain "github.com/gargulita/finance-analyzer/internal/domain"
 	mock "github.com/stretchr/testify/mock"
 
-	repository "github.com/gargulitaaa/finance-analyzer/internal/repository"
+	repository "github.com/gargulita/finance-analyzer/internal/repository"
 
 	time "time"
 )

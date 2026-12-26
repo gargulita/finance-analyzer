@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gargulitaaa/finance-analyzer/internal/domain"
-	"github.com/gargulitaaa/finance-analyzer/internal/mocks"
-	"github.com/gargulitaaa/finance-analyzer/internal/service"
+	"github.com/gargulita/finance-analyzer/internal/domain"
+	"github.com/gargulita/finance-analyzer/internal/mocks"
+	"github.com/gargulita/finance-analyzer/internal/service"
 	"github.com/stretchr/testify/require"
 )
 

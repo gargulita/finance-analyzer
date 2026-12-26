@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/gargulitaaa/finance-analyzer/internal/errors"
+	"github.com/gargulita/finance-analyzer/internal/errors"
 )
 
 type errorEnvelope struct {

@@ -4,11 +4,11 @@ import (
 	"context"
 	"testing"
 
-	"github.com/gargulitaaa/finance-analyzer/internal/domain"
-	ierrs "github.com/gargulitaaa/finance-analyzer/internal/errors"
-	"github.com/gargulitaaa/finance-analyzer/internal/mocks"
-	"github.com/gargulitaaa/finance-analyzer/internal/repository"
-	"github.com/gargulitaaa/finance-analyzer/internal/service"
+	"github.com/gargulita/finance-analyzer/internal/domain"
+	ierrs "github.com/gargulita/finance-analyzer/internal/errors"
+	"github.com/gargulita/finance-analyzer/internal/mocks"
+	"github.com/gargulita/finance-analyzer/internal/repository"
+	"github.com/gargulita/finance-analyzer/internal/service"
 	"github.com/stretchr/testify/require"
 	"gorm.io/gorm"
 )

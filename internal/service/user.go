@@ -3,9 +3,9 @@ package service
 import (
 	"context"
 
-	"github.com/gargulitaaa/finance-analyzer/internal/domain"
-	ierrs "github.com/gargulitaaa/finance-analyzer/internal/errors"
-	"github.com/gargulitaaa/finance-analyzer/internal/repository"
+	"github.com/gargulita/finance-analyzer/internal/domain"
+	ierrs "github.com/gargulita/finance-analyzer/internal/errors"
+	"github.com/gargulita/finance-analyzer/internal/repository"
 	"gorm.io/gorm"
 )
 
