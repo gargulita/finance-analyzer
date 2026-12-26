@@ -18,7 +18,8 @@ def pipeline():
                     ["terraform", "-chdir=infra", "fmt", "-check"],
                     ["terraform", "-chdir=infra", "init"],
                     ["terraform", "-chdir=infra", "validate"],
-                    ["terraform", "-chdir=infra", "apply", "-auto-approve"],
+                    (["terraform", "-chdir=infra", "plan", "-detailed-exitcode"] if "--watch" in sys.argv
+                     else ["terraform", "-chdir=infra", "apply", "-auto-approve"]),
                     [sys.executable, "scripts/deploy.py"], [sys.executable, "scripts/smoke.py"]]:
         print(">", *command, flush=True)
         sp.run(command, check=True)
@@ -33,7 +34,7 @@ else:
         time.sleep(4)
         head = git("rev-parse", "HEAD")
         if (head == previous or head != git("rev-parse", "origin/main")
-                or git("branch", "--show-current") != "main" or git("status", "--porcelain")):
+                or git("branch", "--show-current") != "main" or git("status", "--porcelain", "--untracked-files=no")):
             continue
         previous = head
         print("New main revision:", head, flush=True)
@@ -41,3 +42,5 @@ else:
             pipeline()
         except sp.CalledProcessError as error:
             print("Release failed:", error, flush=True)
+        if "--once" in sys.argv:
+            break

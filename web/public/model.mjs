@@ -1,3 +1,9 @@
+export function filterRows(rows, query, type) {
+  const part = query.trim().toLocaleLowerCase('ru')
+  return rows.filter(x => (!type || x.type === type) &&
+    [x.category,x.note].some(s => s.toLocaleLowerCase('ru').includes(part)))
+}
+
 export function summarize(rows) {
   let income = 0, expense = 0
   const byCategory = new Map()

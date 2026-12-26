@@ -97,3 +97,6 @@ p:empty{display:none}
   .tile{height:34px;width:34px}
 }
 @media(max-width:400px){.chart{flex-direction:column;gap:15px}.legend{width:100%}.ring{width:54%}.totals i{display:none}}
+.rate{background:#ffffff27;border:1px solid #ffffff36;color:white;padding:6px 11px;font-size:13px;border-radius:20px}
+.filters{display:grid;grid-template-columns:1fr minmax(140px,22%);gap:12px}
+@media(max-width:550px){.filters{grid-template-columns:1fr}.hero>.between{font-size:14px}.rate{font-size:11px}}

@@ -1,4 +1,4 @@
-import {monthAt, summarize} from './model.mjs'
+import {monthAt, summarize, filterRows} from './model.mjs'
 
 const $ = selector => document.querySelector(selector)
 const $$ = selector => [...document.querySelectorAll(selector)]
@@ -132,7 +132,7 @@ function overview({income,expense,balance,groups}) {
     return `${palette[i%6]} ${start}% ${progress}%`
   })
   return `<article class="hero"><span class="waves">${waves}</span>
-    <div>Баланс за месяц</div><strong>${money(balance)}</strong>
+    <div class="between">Баланс за месяц${income && balance>=0?'<span class="rate">Накоплено '+Math.round(balance/income*100)+'%</span>':''}</div><strong>${money(balance)}</strong>
     <div class="totals">${[income,expense].map((n,i)=>`<div><i>${icon(i?'out':'in')}</i><div>${i?'Расходы':'Доходы'}<b>${money(n)}</b></div></div>`).join('')}</div>
   </article>
   <article><h2>Расходы по категориям</h2><div class="chart">
@@ -164,6 +164,7 @@ function render() {
   tabs.forEach((b,i)=>b.classList.toggle('active',i===current))
   $('#title').textContent = tabs[current].textContent
   const transactions = `<article><div class="between"><h2>${short?'Последние операции':'Все операции'}</h2>${short?'<button class="link" data-tab="1">Все операции →</button>':''}</div>
+    ${short?'':'<div class="filters"><input type="search" id="search" aria-label="Поиск операций" placeholder="Категория или описание"><select aria-label="Тип операций" id="kind"><option value="">Все типы</option><option value="expense">Расходы</option><option value="income">Доходы</option></select></div><p id="matches"></p>'}
     <div id="rows">${operations(short?rows.slice(0,5):rows)}</div></article>`
   const plans = `<article><div class="between"><h2>Бюджеты</h2><button class="link" id="plan">+ Лимит</button></div>${limits(totals.groups)}</article>`
   const summary = `<article><h2>Отчёт за месяц</h2>${reports.map(r=>`<p>Обновлено ${new Date(r.updated_at).toLocaleString('ru-RU')}</p>
@@ -172,6 +173,13 @@ function render() {
     '<p>Отчёта пока нет. Воркер пересчитывает текущий месяц раз в минуту.</p>'}<button class="link" id="reload">Обновить</button></article>`
   $('#content').innerHTML = [`<div class="grid">${overview(totals)}${transactions}${plans}</div>`,transactions,plans,summary][current]
 }
+document.addEventListener('input', e=>{
+  if (!['search','kind'].includes(e.target.id)) return
+  const filtered = filterRows(rows,$('#search').value,$('#kind').value)
+  const {income,expense} = summarize(filtered)
+  $('#matches').textContent = 'Найдено: '+filtered.length+' · Доходы '+money(income)+' · Расходы '+money(expense)
+  $('#rows').innerHTML = filtered.length?operations(filtered):'<p>Измените запрос или тип операции.</p>'
+})
 document.addEventListener('click', e=>{
   const button = e.target.closest('button')
   if (!button) return
@@ -219,4 +227,3 @@ form.onsubmit = async e=>{
 }
 api('health').then(data=>$('#version').textContent='Версия '+data.version).catch(()=>$('#version').textContent='API недоступен')
 if (token) start()
-

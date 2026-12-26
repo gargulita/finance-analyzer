@@ -14,10 +14,10 @@ import (
 )
 
 type ReportService struct {
-	users repository.UserRepository
-	txs repository.TransactionRepository
-	reports repository.ReportRepository
-	notify notification.Provider
+	users           repository.UserRepository
+	txs             repository.TransactionRepository
+	reports         repository.ReportRepository
+	notify          notification.Provider
 	defaultCurrency string
 }
 
@@ -64,7 +64,9 @@ func (s *ReportService) GenerateMonthlyForAllUsers(ctx context.Context, month ti
 			return ierrs.New(ierrs.KindInternal, "DB_ERROR", "failed to list users", nil)
 		}
 		for _, u := range users {
-			_, _ = s.GenerateMonthlyForUser(ctx, u.ID, month)
+			if _, err := s.GenerateMonthlyForUser(ctx, u.ID, month); err != nil {
+				return err
+			}
 		}
 		offset += len(users)
 		if int64(offset) >= total || len(users) == 0 {
