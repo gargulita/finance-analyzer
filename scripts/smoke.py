@@ -21,11 +21,14 @@ def api(path, body=None, expected=200):
     with response:
         payload = json.load(response)
         assert response.status == expected, (path, response.status, payload.get("code"))
-        print(response.status, req.method, path, payload.get("code", "OK"))
+        print(response.status, req.get_method(), path, payload.get("code", "OK"))
         return payload
 
 
 assert b"Finance Analyzer" in urllib.request.urlopen(base, timeout=10).read()
+for module in ("app.mjs", "model.mjs"):
+    with urllib.request.urlopen(base + "/" + module, timeout=10) as js:
+        assert js.headers.get_content_type() in ("application/javascript", "text/javascript")
 print("Version:", api("health")["version"])
 api("transactions", expected=401)
 auth = dict(email=secrets.token_hex(8) + "@example.test", password=secrets.token_urlsafe(16))
