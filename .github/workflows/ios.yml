@@ -7,11 +7,16 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
-      - run: |
+      - uses: actions/checkout@v5
+      - name: Select Xcode 26
+        run: |
+          xcode=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          test -d "$xcode" && echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
+      - name: Compile the simulator target
+        run: |
+          xcodebuild -version
           xcodebuild -project ios/FinanceAnalyzerIOS.xcodeproj -scheme FinanceAnalyzerIOS \
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
-
