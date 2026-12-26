@@ -1,3 +1,15 @@
 logs/
 cover
 README_.md
+.DS_Store
+xcuserdata/
+DerivedData/
+.env
+.terraform/
+*.tfstate*
+*.tfplan
+.terraform.tfstate.lock.info
+.kubeconfig
+__pycache__/
+*.log
+*.xcuserstate
