@@ -3,7 +3,7 @@
 [![Test and deploy](https://github.com/gargulita/finance-analyzer/actions/workflows/release.yml/badge.svg)](https://github.com/gargulita/finance-analyzer/actions/workflows/release.yml)
 [![iOS Simulator](https://github.com/gargulita/finance-analyzer/actions/workflows/ios.yml/badge.svg)](https://github.com/gargulita/finance-analyzer/actions/workflows/ios.yml)
 
-[Отчёт по DevOps со скриншотами](REPORT.md) · [REST API и схема данных](docs/api.md) · [Результаты CI/CD](https://github.com/gargulita/finance-analyzer/actions)
+[Отчёт со скриншотами](REPORT.md) · [Скачать PDF](docs/Finance-Analyzer-DevOps.pdf) · [REST API и схема данных](docs/api.md) · [Результаты CI/CD](https://github.com/gargulita/finance-analyzer/actions)
 
 Finance Analyzer помогает вести личный бюджет. Веб-клиент и приложение для iOS обращаются к одному API на Go. Пользователь записывает доходы и расходы, устанавливает лимиты категорий и смотрит, сколько осталось за месяц. Фоновый процесс сохраняет ежемесячную сводку в PostgreSQL.
 
